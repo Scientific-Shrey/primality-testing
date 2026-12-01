@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primality Testing Dashboard</title>
+    <meta name="description" content="Advanced Educational Dashboard for Primality Testing">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            <span>Primality Lab</span>
+        </div>
+        <nav class="app-nav">
+            <button class="nav-btn active" data-target="module-fermat">Fermat Liar Map</button>
+            <button class="nav-btn" data-target="module-mr">Miller-Rabin Deconstruct</button>
+        </nav>
+    </header>
+
+    <main class="app-main">
+        <!-- Module 1 -->
+        <section id="module-fermat" class="module-section active">
+            <header class="module-header">
+                <h2>The Fermat Liar Map <span class="subtitle">Density and Deception</span></h2>
+                <p>Visualize the distribution of Fermat liars and observe the mathematical behavior of Carmichael numbers.</p>
+            </header>
+            <div class="controls-card glass-panel">
+                <div class="input-group">
+                    <label for="fermat-max-n">Max N</label>
+                    <div class="range-wrapper">
+                        <input type="range" id="fermat-max-n" min="100" max="2000" value="600" step="10">
+                        <span id="fermat-max-n-val" class="value-display">600</span>
+                    </div>
+                </div>
+                <button id="fermat-btn" class="primary-btn">Generate Map</button>
+            </div>
+            <div class="visualization-card glass-panel">
+                <div class="canvas-container" id="canvas-container-fermat">
+                    <canvas id="fermat-canvas"></canvas>
+                </div>
+                <div class="legend">
+                    <span class="legend-item"><span class="swatch liar"></span>Fermat Liar</span>
+                    <span class="legend-item"><span class="swatch carmichael"></span>Carmichael Number Line</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 2 -->
+        <section id="module-mr" class="module-section hidden">
+            <header class="module-header">
+                <h2>Miller-Rabin Deconstructor <span class="subtitle">The Square Root Trap</span></h2>
+                <p>Break down the repeated squaring process to expose the non-trivial square roots of 1.</p>
+            </header>
+            <div class="controls-card glass-panel">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="mr-n">Odd Composite (n)</label>
+                        <input type="number" id="mr-n" value="561" min="3" step="2">
+                    </div>
+                    <div class="input-group">
+                        <label for="mr-a">Test Base (a)</label>
+                        <input type="number" id="mr-a" value="2" min="2">
+                    </div>
+                    <button id="mr-btn" class="primary-btn">Deconstruct</button>
+                </div>
+            </div>
+            <div class="visualization-card glass-panel">
+                <div id="mr-decomposition" class="decomposition-box">
+                    <div class="math-eq">n - 1 = 2<sup>s</sup> &times; d</div>
+                    <div id="mr-s-d-values" class="math-values">Awaiting input...</div>
+                </div>
+                <div id="mr-sequence" class="sequence-list"></div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <script src="js/math.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/module-fermat.js"></script>
+    <script src="js/module-mr.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
